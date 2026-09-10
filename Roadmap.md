@@ -12,7 +12,7 @@ Progresso da feature `001-enum-data-dictionary-sync`, por fase, conforme
 | 5 | US3 — Sincronização incremental só toca o que mudou | P2 | ✅ Concluída |
 | 6 | US4 — Códigos removidos-mas-não-usados são aposentados, não deletados | P2 | ✅ Concluída |
 | 7 | US5 — Múltiplas réplicas sobem com segurança | P2 | ✅ Concluída (lock nativo por provider + fallback para validação; ver commits `feat(core,efcore): distributed lock for concurrent-replica boot (T066-T070)` e `chore(tasks): mark T066-T070 complete (User Story 5)`) |
-| 8 | Polimento e preocupações transversais (seed via `HasData`, empacotamento NuGet, CI/CD, README, auditoria de XML docs, gate final `quickstart.md` A-G) | — | ⏳ Pendente |
+| 8 | Polimento e preocupações transversais (seed via `HasData`, empacotamento NuGet, CI/CD, README, auditoria de XML docs, gate final `quickstart.md` A-G) | — | 🔄 Em andamento (T071-T077, T079 concluídas; falta só T080 — gate final) |
 
 Legenda: ✅ Concluída = tasks marcadas `[X]`/`[x]` em `tasks.md`. ⏳ Pendente = tasks
 ainda marcadas `[ ]`.
@@ -21,26 +21,23 @@ ainda marcadas `[ ]`.
 
 A Fase 8 (Polish & Cross-Cutting Concerns) reúne tudo que foi deixado fora do MVP de
 cada user story: estratégia de seed opcional, empacotamento, CI/CD, documentação e o
-gate final de conformidade com a constitution. Tasks pendentes (T071-T080):
+gate final de conformidade com a constitution. A maioria das tasks já foi concluída:
 
-- **T071** — implementar a estratégia de seed opcional via `HasData` do EF Core,
-  aproveitando a chave composta natural já existente.
-- **T072** — teste de integração confirmando que linhas semeadas via `HasData` se
-  comportam como linhas semeadas em runtime perante o diff engine.
-- **T073** — reservar o ID de diagnóstico `DD0008` como constante não utilizada
-  (não deve disparar nesta versão, por não haver baseline versionado no MVP).
-- **T074** — configurar o empacotamento NuGet do gerador como dependência
-  development-time (`analyzers/dotnet/cs`, `DevelopmentDependency=true`).
-- **T075** — configurar `DataDictionary.Abstractions` como dependência transitiva
-  comum do pacote consumidor principal.
-- **T076** — escrever o workflow de CI que builda a solução inteira e roda os três
-  projetos de teste, incluindo os testes de integração via Testcontainers.
-- **T077** — escrever o workflow de release que empacota e publica os pacotes NuGet
-  em uma tag de versão.
-- **T078** — escrever o `README.md` da raiz do repositório, em português e inglês,
-  com o exemplo copiável do enum `RacaCor`.
-- **T079** — auditar a documentação XML de todo tipo/membro público introduzido nas
-  fases anteriores e confirmar build limpo com `TreatWarningsAsErrors=true`.
+### Completadas
+
+- **T071–T072**: Estratégia de seed via `HasData` (EF Core), com teste de integração validando
+  comportamento idêntico ao runtime-seeding.
+- **T073**: Diagnóstico `DD0008` reservado como constante não utilizada.
+- **T074–T075**: Empacotamento NuGet do gerador (`analyzers/dotnet/cs`, `DevelopmentDependency=true`)
+  e `DataDictionary.Abstractions` como dependência transitiva comum.
+- **T076–T077**: Workflows de CI (`.github/workflows/ci.yml`, build + testes + Testcontainers) e
+  release (`.github/workflows/release.yml`, publicação via NuGet Trusted Publishing/OIDC, sem
+  API key de longa duração).
+- **T079**: Auditoria de documentação XML em todos os 4 projetos de `src/` e compilação limpa
+  com `TreatWarningsAsErrors=true`.
+
+### Pendente
+
 - **T080** — rodar todos os cenários A-G de `quickstart.md` ponta a ponta contra
   `samples/Sample.Api` e a suíte de testes automatizados, como gate final de
   conformidade com a constitution.
